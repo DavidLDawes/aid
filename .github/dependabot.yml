@@ -22,14 +22,6 @@ updates:
           - minor
           - patch
     ignore:
-      # @babel/preset-typescript 8.0.1 mis-parses generic call/instantiation
-      # expressions (new Set<string>(), jest.fn<T>(), useState<T>()), and
-      # @babel/core 8.0.1 breaks the still-7.x preset-typescript peer dep.
-      # See PRs #218/#229/#230/#231/#233. Re-enable once babel fixes this.
-      - dependency-name: "@babel/core"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@babel/preset-typescript"
-        update-types: ["version-update:semver-major"]
       # TypeScript 7 (native Go port) is unsupported by typescript-eslint
       # (peer range >=4.8.4 <6.1.0 as of 8.74.0), so `pnpm lint` fails with
       # "typescript-eslint does not support TS 7.0". See PRs #361/#364/#365.
@@ -59,10 +51,6 @@ updates:
           - patch
     ignore:
       # See "npm packages → main" ignore block above for why.
-      - dependency-name: "@babel/core"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@babel/preset-typescript"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
 
@@ -88,10 +76,6 @@ updates:
           - patch
     ignore:
       # See "npm packages → main" ignore block above for why.
-      - dependency-name: "@babel/core"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@babel/preset-typescript"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
 
