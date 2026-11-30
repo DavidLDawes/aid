@@ -1,0 +1,48 @@
+# Why each `ignore` in dependabot.yml exists, and when it can go.
+#
+# git-mgr (VirtualSoundPNW/git-mgr) reads this file daily and reports, for
+# each active branch (main, capital, megastructure), whether the hold can be
+# lifted, what has to be bumped first, and the exact steps. Dependabot reads
+# dependabot.yml only from main, so this one file on main covers all three
+# branches; `branches: auto` picks up every target-branch block that ignores
+# the package.
+#
+# When you lift a hold, delete its ignore entries from dependabot.yml and
+# its entry here. When you add an ignore, add a hold for it, or git-mgr
+# lists it under "Dependabot ignores with no hold".
+
+holds:
+  - id: typescript-7
+    ignores: typescript
+    update_type: semver-major
+    branches: auto
+    reason: >-
+      typescript-eslint (8.74.0) accepts typescript >=4.8.4 <6.1.0, so the
+      TypeScript 7 bumps fail `pnpm lint` with "typescript-eslint does not
+      support TS 7.0".
+    refs: [361, 364, 365, 369]
+    clear_when:
+      peer_supports: { package: typescript-eslint, peer: typescript }
+    prerequisites:
+      - { package: typescript-eslint, at_least: from_condition }
+    action: |
+      TypeScript 7 is the native (Go) compiler. Before merging the
+      Dependabot PRs, check that `pnpm build` (tsc) and Jest
+      (babel preset-typescript) still work on each branch, not just lint.
+      main pins typescript with ~; keep the new range a ~ pin as well.
+
+  - id: babel-8
+    ignores: ["@babel/core", "@babel/preset-typescript"]
+    update_type: semver-major
+    branches: auto
+    reason: >-
+      @babel/preset-typescript 8.0.1 mis-parses generic call/instantiation
+      expressions (new Set<string>(), jest.fn<T>(), useState<T>()), and
+      @babel/core 8.0.1 breaks the still-7.x preset-typescript peer dep.
+    refs: [218, 229, 230, 231, 233]
+    clear_when:
+      version_after: { package: "@babel/preset-typescript", version: 8.0.1 }
+    action: |
+      Upgrade @babel/core and @babel/preset-typescript together, then run
+      the full Jest suite; the 8.0.1 failures were parse errors on generic
+      calls in test files.
