@@ -373,6 +373,7 @@ New megastructures default to distributed. Designs saved before this branch had 
   - `jest-environment-jsdom-with-structuredclone.js`: Custom environment for structuredClone support
 - **Coverage**: Utility functions and business logic extracted from App.tsx. React components (panels) are largely untested directly — logic worth testing is extracted into `src/utils/`/`src/services/` first.
 - **Mocking**: `fake-indexeddb` for IndexedDB tests
+- **Babel**: `jest.config.cjs` resolves the transform with `require.resolve('babel-jest')`. Keep it that way: a bare `'babel-jest'` picks the copy `jest-config` ships, which runs `@babel/core` 7 and leaves TypeScript annotations in place with the Babel 8 preset (`SyntaxError: Unexpected token ';'` in most suites).
 - **Test files** (current):
   - `src/utils/sparesCalculation.test.ts` — spares/service interval math
   - `src/utils/printContent.test.ts` — print HTML generation
@@ -402,6 +403,12 @@ Ship names must be unique (enforced by DB unique index). Attempting to save dupl
 ## Deployment
 
 Production deploys as a Cloudflare Worker (`wrangler deploy`, see `wrangler.jsonc`) serving the Vite `dist/` build under `/MegaDesign` at `srd-tools.com`. There is no Docker deployment path — a stale `Dockerfile` (pre-Vite webpack dev server, port 8080) was removed.
+
+## Dependabot
+
+`.github/dependabot.yml` and `.github/dependency-holds.yml` live only on `main`: Dependabot reads its config from the default branch, and `main`'s file has the npm block for `megastructure` too, so make Dependabot changes there. **Every `ignore` entry must have a matching hold in `dependency-holds.yml`**, added or removed together; git-mgr (VirtualSoundPNW/git-mgr) checks the holds daily and reports, per branch, when each can be lifted. Keep shared dependency ranges identical across `main`, `capital` and `megastructure` (e.g. `typescript` is `~6.0.3` everywhere).
+
+**Overrides with an upper bound are holds too.** In `pnpm-workspace.yaml` `overrides` (and `package.json` `pnpm.overrides`/`overrides`/`resolutions`), an entry like `'pkg': '>=1.2.3 <2'` blocks the next major on this branch just like a Dependabot ignore, even after the ignore is removed (that is what broke the Babel 8 PRs #379–#381). git-mgr flags these. For a security floor, key the override to the vulnerable versions instead, e.g. `'undici@<7.29.1': '>=7.29.1 <8'`: old copies are raised past the advisory, nothing newer is capped, and no hold is needed. A real cap needs a hold like an ignore does.
 
 ## Debugging Tips
 
