@@ -29,8 +29,8 @@ overrides:
   minimatch: '>=11.0.1'
   brace-expansion: '>=5.0.7'
   serialize-javascript: '>=7.0.5'
-  '@babel/plugin-transform-modules-systemjs': '>=7.29.4 <8'
-  undici: '>=7.29.1 <8'
+  '@babel/plugin-transform-modules-systemjs@<7.29.4': '>=7.29.4 <8'
+  undici@<7.29.1: '>=7.29.1 <8'
 
 importers:
 
@@ -48,7 +48,7 @@ importers:
         version: 8.1.4
       '@babel/preset-env':
         specifier: ^8.1.4
-        version: 8.1.4(@babel/core@8.1.4)(supports-color@10.2.2)
+        version: 8.1.4(@babel/core@8.1.4)
       '@babel/preset-react':
         specifier: ^8.0.1
         version: 8.0.1(@babel/core@8.1.4)
@@ -659,11 +659,11 @@ packages:
     peerDependencies:
       '@babel/core': ^8.0.0
 
-  '@babel/plugin-transform-modules-systemjs@7.29.8':
-    resolution: {integrity: sha512-6iSnEK0zlkLKU4heofK/AdmRD4e2SHVpJMtrwnTCzhnaM98ria4rTrOXBBi45BTTYnJtO8txnPsX4fChYXkmeA==}
-    engines: {node: '>=6.9.0'}
+  '@babel/plugin-transform-modules-systemjs@8.1.4':
+    resolution: {integrity: sha512-61IAAEO725AkNyjug1H83q44TBUWDs+w8cJ0ZWRiEh6THvMTYGQW8dz0O9t36srenzokctaab/Ad6UchSSpkkw==}
+    engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
-      '@babel/core': '>=7.29.1 <8'
+      '@babel/core': ^8.0.0
 
   '@babel/plugin-transform-modules-umd@8.1.2':
     resolution: {integrity: sha512-+0diEH9S1PlOR78T2n1a1IdLXf0LraVDJhdkrpx/iWIvnfwDZlHlEr+zK99G47w1IJhbvxZ/FhTHORJ5rgCnuA==}
@@ -3504,8 +3504,8 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@7.30.1:
-    resolution: {integrity: sha512-03KrMbjIFDWQR5RNPrSw3bd1r12JpyFQl9/yxjUbJtqkjmllqC5lFjZh6ujeuJCKr8EOQvRW872Oy/az+nLYxg==}
+  undici@7.30.2:
+    resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
     engines: {node: '>=20.18.1'}
 
   unenv@2.0.0-rc.24:
@@ -3896,15 +3896,6 @@ snapshots:
   '@babel/helper-module-transforms@7.29.16(@babel/core@7.29.16(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@babel/core': 7.29.16(supports-color@10.2.2)
-      '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
-      '@babel/helper-validator-identifier': 7.29.7
-      '@babel/traverse': 7.29.16(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
-
-  '@babel/helper-module-transforms@7.29.16(@babel/core@8.1.4)(supports-color@10.2.2)':
-    dependencies:
-      '@babel/core': 8.1.4
       '@babel/helper-module-imports': 7.29.7(supports-color@10.2.2)
       '@babel/helper-validator-identifier': 7.29.7
       '@babel/traverse': 7.29.16(supports-color@10.2.2)
@@ -4365,15 +4356,12 @@ snapshots:
       '@babel/helper-module-transforms': 8.1.4(@babel/core@8.1.4)
       '@babel/helper-plugin-utils': 8.0.1(@babel/core@8.1.4)
 
-  '@babel/plugin-transform-modules-systemjs@7.29.8(@babel/core@8.1.4)(supports-color@10.2.2)':
+  '@babel/plugin-transform-modules-systemjs@8.1.4(@babel/core@8.1.4)':
     dependencies:
       '@babel/core': 8.1.4
-      '@babel/helper-module-transforms': 7.29.16(@babel/core@8.1.4)(supports-color@10.2.2)
-      '@babel/helper-plugin-utils': 7.29.7
-      '@babel/helper-validator-identifier': 7.29.7
-      '@babel/traverse': 7.29.16(supports-color@10.2.2)
-    transitivePeerDependencies:
-      - supports-color
+      '@babel/helper-module-transforms': 8.1.4(@babel/core@8.1.4)
+      '@babel/helper-plugin-utils': 8.0.1(@babel/core@8.1.4)
+      '@babel/helper-validator-identifier': 8.0.6
 
   '@babel/plugin-transform-modules-umd@8.1.2(@babel/core@8.1.4)':
     dependencies:
@@ -4549,7 +4537,7 @@ snapshots:
       '@babel/helper-create-regexp-features-plugin': 8.0.1(@babel/core@8.1.4)
       '@babel/helper-plugin-utils': 8.0.1(@babel/core@8.1.4)
 
-  '@babel/preset-env@8.1.4(@babel/core@8.1.4)(supports-color@10.2.2)':
+  '@babel/preset-env@8.1.4(@babel/core@8.1.4)':
     dependencies:
       '@babel/compat-data': 8.1.2
       '@babel/core': 8.1.4
@@ -4587,7 +4575,7 @@ snapshots:
       '@babel/plugin-transform-member-expression-literals': 8.0.1(@babel/core@8.1.4)
       '@babel/plugin-transform-modules-amd': 8.1.4(@babel/core@8.1.4)
       '@babel/plugin-transform-modules-commonjs': 8.1.4(@babel/core@8.1.4)
-      '@babel/plugin-transform-modules-systemjs': 7.29.8(@babel/core@8.1.4)(supports-color@10.2.2)
+      '@babel/plugin-transform-modules-systemjs': 8.1.4(@babel/core@8.1.4)
       '@babel/plugin-transform-modules-umd': 8.1.2(@babel/core@8.1.4)
       '@babel/plugin-transform-named-capturing-groups-regex': 8.0.1(@babel/core@8.1.4)
       '@babel/plugin-transform-new-target': 8.0.1(@babel/core@8.1.4)
@@ -4615,8 +4603,6 @@ snapshots:
       '@babel/plugin-transform-unicode-sets-regex': 8.0.1(@babel/core@8.1.4)
       '@babel/preset-modules': 0.2.0(@babel/core@8.1.4)
       verkit: 0.5.0
-    transitivePeerDependencies:
-      - supports-color
 
   '@babel/preset-modules@0.2.0(@babel/core@8.1.4)':
     dependencies:
@@ -4764,7 +4750,7 @@ snapshots:
       '@cspotcode/source-map-support': 0.8.1
       chalk: 5.3.0
       dotenv: 16.3.1
-      undici: 7.30.1
+      undici: 7.30.2
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -6984,7 +6970,7 @@ snapshots:
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       sharp: 0.35.5(@types/node@26.6.11)
-      undici: 7.30.1
+      undici: 7.30.2
       workerd: 1.20261127.1
       ws: 8.21.3
       youch: 4.1.0-beta.10
@@ -7376,7 +7362,7 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@7.30.1: {}
+  undici@7.30.2: {}
 
   unenv@2.0.0-rc.24:
     dependencies:
@@ -7505,7 +7491,7 @@ snapshots:
       esbuild: 0.28.2
       miniflare: 5.20261127.0-beta(@types/node@26.6.11)
       path-to-regexp: 0.1.13
-      undici: 7.30.1
+      undici: 7.30.2
       unenv: 2.0.0-rc.24
       workerd: 1.20261127.1
     optionalDependencies:
