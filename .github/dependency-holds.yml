@@ -30,19 +30,3 @@ holds:
       Dependabot PRs, check that `pnpm build` (tsc) and Jest
       (babel preset-typescript) still work on each branch, not just lint.
       main pins typescript with ~; keep the new range a ~ pin as well.
-
-  - id: babel-8
-    ignores: ["@babel/core", "@babel/preset-typescript"]
-    update_type: semver-major
-    branches: auto
-    reason: >-
-      @babel/preset-typescript 8.0.1 mis-parses generic call/instantiation
-      expressions (new Set<string>(), jest.fn<T>(), useState<T>()), and
-      @babel/core 8.0.1 breaks the still-7.x preset-typescript peer dep.
-    refs: [218, 229, 230, 231, 233]
-    clear_when:
-      version_after: { package: "@babel/preset-typescript", version: 8.0.1 }
-    action: |
-      Upgrade @babel/core and @babel/preset-typescript together, then run
-      the full Jest suite; the 8.0.1 failures were parse errors on generic
-      calls in test files.
