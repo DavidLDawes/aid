@@ -1,3 +1,5 @@
+# Every `ignore` below has a matching hold in dependency-holds.yml saying
+# when it can be lifted; git-mgr checks those daily. Add or remove both together.
 version: 2
 updates:
 
