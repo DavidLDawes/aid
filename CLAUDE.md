@@ -293,6 +293,10 @@ Ship names must be unique (enforced by DB unique index). Attempting to save dupl
 
 Production deploys as a Cloudflare Worker (`wrangler deploy`, see `wrangler.jsonc`) serving the Vite `dist/` build under `/ShipDesign` at `srd-tools.com`. There is no Docker deployment path — a stale `Dockerfile` (pre-Vite webpack dev server, port 8080) was removed.
 
+## Dependabot
+
+`.github/dependabot.yml` lives only on `main` (Dependabot reads it from the default branch) and has one npm block per active branch: `main`, `capital`, `megastructure`. **Every `ignore` entry must have a matching hold in `.github/dependency-holds.yml`** giving the reason, the PR refs, and a `clear_when` condition (`peer_supports` when the blocker is a peer range, otherwise `version_after` or `issue_closed`). Add or remove the two together. git-mgr (VirtualSoundPNW/git-mgr) checks the holds daily and reports, per branch, when an ignore can be lifted and what must be bumped first; it lists any ignore without a hold. Keep shared dependency ranges identical across the three branches (e.g. `typescript` is `~6.0.3` everywhere).
+
 ## Debugging Tips
 
 1. **Database Issues**: Check browser DevTools → Application → IndexedDB → StarshipDesignerDB
