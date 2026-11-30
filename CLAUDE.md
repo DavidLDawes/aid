@@ -278,6 +278,7 @@ Built-in ships and designs saved before shapes existed store no shape, so read i
   - `jest-environment-jsdom-with-structuredclone.js`: Custom environment for structuredClone support
 - **Coverage**: Focus on utility functions, constants, and services
 - **Mocking**: `fake-indexeddb` for IndexedDB tests
+- **Babel**: `jest.config.cjs` resolves the transform with `require.resolve('babel-jest')`. Keep it that way: a bare `'babel-jest'` picks the copy `jest-config` ships, which runs `@babel/core` 7 and leaves TypeScript annotations in place with the Babel 8 preset (`SyntaxError: Unexpected token ';'` in most suites).
 
 ## File Operations
 
@@ -296,6 +297,8 @@ Production deploys as a Cloudflare Worker (`wrangler deploy`, see `wrangler.json
 ## Dependabot
 
 `.github/dependabot.yml` lives only on `main` (Dependabot reads it from the default branch) and has one npm block per active branch: `main`, `capital`, `megastructure`. **Every `ignore` entry must have a matching hold in `.github/dependency-holds.yml`** giving the reason, the PR refs, and a `clear_when` condition (`peer_supports` when the blocker is a peer range, otherwise `version_after` or `issue_closed`). Add or remove the two together. git-mgr (VirtualSoundPNW/git-mgr) checks the holds daily and reports, per branch, when an ignore can be lifted and what must be bumped first; it lists any ignore without a hold. Keep shared dependency ranges identical across the three branches (e.g. `typescript` is `~6.0.3` everywhere).
+
+**Overrides with an upper bound are holds too.** In `pnpm-workspace.yaml` `overrides` (and `package.json` `pnpm.overrides`/`overrides`/`resolutions`), an entry like `'pkg': '>=1.2.3 <2'` blocks the next major on this branch just like a Dependabot ignore, even after the ignore is removed (that is what broke the Babel 8 PRs #379–#381). git-mgr flags these. For a security floor, key the override to the vulnerable versions instead, e.g. `'undici@<7.29.1': '>=7.29.1 <8'`: old copies are raised past the advisory, nothing newer is capped, and no hold is needed. A real cap needs a hold like an ignore does.
 
 ## Debugging Tips
 
