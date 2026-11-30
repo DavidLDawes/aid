@@ -122,7 +122,7 @@ importers:
         specifier: ^30.5.2
         version: 30.5.2(supports-color@10.2.2)
       typescript:
-        specifier: ^6.0.3
+        specifier: ~6.0.3
         version: 6.0.3
       typescript-eslint:
         specifier: ^8.74.0
