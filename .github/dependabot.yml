@@ -30,6 +30,12 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@babel/preset-typescript"
         update-types: ["version-update:semver-major"]
+      # TypeScript 7 (native Go port) is unsupported by typescript-eslint
+      # (peer range >=4.8.4 <6.1.0 as of 8.74.0), so `pnpm lint` fails with
+      # "typescript-eslint does not support TS 7.0". See PRs #361/#364/#365.
+      # Re-enable once typescript-eslint supports TS 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   # ── npm packages → capital ───────────────────────────────────────────────
   - package-ecosystem: npm
@@ -57,6 +63,8 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@babel/preset-typescript"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
  # ── npm packages → megastructure ───────────────────────────────────────────────
   - package-ecosystem: npm
@@ -83,6 +91,8 @@ updates:
       - dependency-name: "@babel/core"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@babel/preset-typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
 
   # ── GitHub Actions → main ────────────────────────────────────────────────
