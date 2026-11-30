@@ -10,19 +10,11 @@ pnpm install
 pnpm dev
 ```
 
-The application will be available at `http://localhost:8080`.
+The application will be available at `http://localhost:5173`.
 
-## Docker Quick Start
+## Deployment
 
-**Build:**
-```bash
-docker build -t starship-designer .
-```
-
-**Run:**
-```bash
-docker run -p 8080:8080 starship-designer
-```
+Production deploys as a Cloudflare Worker (`wrangler deploy`, see `wrangler.jsonc`) serving the Vite `dist/` build under `/ShipDesign` at `srd-tools.com`. There is no Docker deployment path.
 
 ## Traveller SRD Ships
 
@@ -140,18 +132,17 @@ aid/
 │   └── main.tsx                # React entry point
 ├── dist/                       # Production build (generated)
 ├── package.json
-├── webpack.config.cjs          # Webpack configuration
+├── vite.config.js              # Vite configuration
 ├── tsconfig.json
 ├── tsconfig.app.json
 ├── jest.config.cjs
-├── Dockerfile
 └── README.md
 ```
 
 
 ```bash
 pnpm install         # Install dependencies
-pnpm dev             # Development server on port 8080
+pnpm dev             # Development server on port 5173
 pnpm build           # Build for production
 pnpm preview         # Preview production build
 pnpm lint            # Lint source files
@@ -190,7 +181,7 @@ pnpm flushDB         # removes all ships from the DB
 ## Technology Stack
 
 - **React 19** with TypeScript
-- **Webpack 5** with webpack-dev-server
+- **Vite** for the dev server and production build
 - **Jest** for testing
 - **IndexedDB** for browser-local persistence
 - **Node.js 22+**
@@ -198,7 +189,7 @@ pnpm flushDB         # removes all ships from the DB
 
 ## Troubleshooting
 
-1. **Port Already in Use**: Port 8080 is configured in `webpack.config.cjs`
+1. **Port Already in Use**: The dev server defaults to port 5173 (Vite); change it with `pnpm dev -- --port <port>`
 2. **Module Not Found**: Run `pnpm install`; clear cache with `pnpm store prune`
 3. **Database Issues**: Browser DevTools → Application → IndexedDB → StarshipDesignerDB
 
