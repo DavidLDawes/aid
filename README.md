@@ -6,15 +6,32 @@ New attempt at a Starship Designer, built with Claude. Using a Wizard UI and Ind
 
 ```bash
 pnpm install
-
-pnpm dev
+pnpm dev          # dev server at http://localhost:5173
+pnpm lint         # ESLint
+pnpm test:run     # Jest, with a coverage report in coverage/
+pnpm build        # type-check (tsc -b) and production build into dist/
 ```
 
-The application will be available at `http://localhost:5173`.
+Needs Node.js 22 or later and pnpm.
 
 ## Deployment
 
 Production deploys as a Cloudflare Worker (`wrangler deploy`, see `wrangler.jsonc`) serving the Vite `dist/` build under `/ShipDesign` at `srd-tools.com`. There is no Docker deployment path.
+
+## CI
+
+Three GitHub Actions workflows in [`.github/workflows`](.github/workflows):
+
+- **CI** (`ci.yml`), on every push and pull request to `main`, `capital` and
+  `megastructure`: runs on Node 22 and 24 in parallel, caches the pnpm store keyed on the
+  lockfile, installs with `--frozen-lockfile`, then lints, runs the Jest suite with
+  coverage and does a production build. The Node 22 run uploads the coverage report as an
+  artifact.
+- **Deploy ShipDesign to Cloudflare** (`deploy-shipdesign.yml`), on every push to `main`:
+  builds the app and deploys it as a Cloudflare Worker with Wrangler.
+- **Regenerate pnpm lockfile** (`update-pnpm-lockfile.yml`): Dependabot updates
+  `package.json` but not `pnpm-lock.yaml`, so after a Dependabot merge this workflow
+  regenerates the lockfile and opens a pull request with it.
 
 ## Traveller SRD Ships
 
