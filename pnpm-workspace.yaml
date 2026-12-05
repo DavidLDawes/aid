@@ -6,6 +6,9 @@ allowBuilds:
   esbuild: true
   workerd: true
   '@parcel/watcher': true
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - '@cloudflare/workerd-darwin-64@1.20260911.1'
   - '@cloudflare/workerd-darwin-arm64@1.20260911.1'
