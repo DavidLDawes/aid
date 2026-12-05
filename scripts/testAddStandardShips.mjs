@@ -143,7 +143,7 @@ async function addTestShips() {
         await dbService.saveShip(ship);
         console.log(`✅ Added: ${ship.ship.name}`);
       } catch (error) {
-        console.error(`❌ Failed to add ${ship.ship.name}:`, error.message);
+        console.error('❌ Failed to add %s:', ship.ship.name, error.message);
       }
     }
     
