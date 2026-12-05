@@ -184,7 +184,7 @@ async function preloadDatabase() {
         console.log(`✅ Imported: ${shipDesign.ship.name} (${shipDesign.ship.tonnage} tons, TL${shipDesign.ship.tech_level})`);
         
       } catch (error) {
-        console.error(`❌ Failed to import ship "${shipData.ship?.name || 'Unknown'}":`, error.message);
+        console.error('❌ Failed to import ship "%s":', shipData.ship?.name || 'Unknown', error.message);
         errors++;
       }
     }
