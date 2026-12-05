@@ -1,6 +1,10 @@
 packages:
   - '.'
 
+blockExoticSubdeps: true
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+
 allowBuilds:
   unrs-resolver: true
   esbuild: true
