@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { promises as fs } from 'fs';
-import { resolve, dirname, relative, normalize } from 'path';
+import { resolve, dirname, relative, normalize, isAbsolute } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -24,8 +24,9 @@ function validatePath(filePath) {
     // Check if the file is under src/claude
     const relativePath = relative(claudeDir, absolutePath);
     
-    // If relativePath starts with '..' then it's outside src/claude
-    if (relativePath.startsWith('..') || relativePath.startsWith('/')) {
+    // If relativePath starts with '..' then it's outside src/claude.
+    // It is absolute when the target is on another Windows drive or share.
+    if (relativePath.startsWith('..') || isAbsolute(relativePath)) {
       return {
         valid: false,
         error: `Path "${filePath}" is not under src/claude directory. Files must be located under src/claude or its subdirectories.`
