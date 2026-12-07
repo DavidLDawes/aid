@@ -10,10 +10,7 @@ blockExoticSubdeps: true
 trustPolicy: no-downgrade
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
-  - cross-spawn@7.1.2
-  - glob@15.0.0
   - minimatch@11.0.10
-  - path-scurry@4.1.0
 overrides:
   test-exclude: '7.0.1'
   babel-plugin-istanbul: '>=8.0.0'
