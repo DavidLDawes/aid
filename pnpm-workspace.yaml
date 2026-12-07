@@ -10,14 +10,6 @@ blockExoticSubdeps: true
 trustPolicy: no-downgrade
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
-  - '@cloudflare/workerd-darwin-64@1.20260911.1'
-  - '@cloudflare/workerd-darwin-arm64@1.20260911.1'
-  - '@cloudflare/workerd-linux-64@1.20260911.1'
-  - '@cloudflare/workerd-linux-arm64@1.20260911.1'
-  - '@cloudflare/workerd-windows-64@1.20260911.1'
-  - miniflare@5.20260911.0-alpha
-  - workerd@1.20260911.1
-  - wrangler@4.131.1
   - cross-spawn@7.1.2
   - glob@15.0.0
   - minimatch@11.0.10
