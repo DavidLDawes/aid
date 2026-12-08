@@ -9,8 +9,6 @@ allowBuilds:
 blockExoticSubdeps: true
 trustPolicy: no-downgrade
 minimumReleaseAge: 10080
-minimumReleaseAgeExclude:
-  - minimatch@11.0.10
 overrides:
   test-exclude: '7.0.1'
   babel-plugin-istanbul: '>=8.0.0'
